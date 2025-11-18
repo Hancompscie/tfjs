@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TF.js Image Classifier</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 TF.js Image Classification</h1>
+        
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*" hidden>
+            <button id="uploadBtn">📁 Upload Image</button>
+            <button id="cameraBtn">📷 Use Camera</button>
+        </div>
+
+        <div class="preview-section">
+            <div class="image-container">
+                <img id="previewImage" src="" alt="Preview" hidden>
+                <video id="webcam" autoplay playsinline hidden></video>
+                <canvas id="canvas" hidden></canvas>
+            </div>
+            
+            <div class="controls">
+                <button id="classifyBtn" disabled>🔍 Classify Image</button>
+                <button id="captureBtn" hidden>📸 Capture</button>
+                <button id="stopCameraBtn" hidden>⏹️ Stop Camera</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2>Predictions</h2>
+            <div id="predictions"></div>
+            <div id="confidenceChart"></div>
+        </div>
+
+        <div class="training-section">
+            <h2>🎯 Custom Training</h2>
+            <div class="training-controls">
+                <input type="number" id="epochs" placeholder="Epochs" value="50" min="1" max="1000">
+                <input type="number" id="batchSize" placeholder="Batch Size" value="32" min="1" max="128">
+                <input type="number" id="learningRate" placeholder="Learning Rate" value="0.001" step="0.0001" min="0.0001" max="0.1">
+                <button id="trainBtn">🚀 Train Custom Model</button>
+            </div>
+            <div id="trainingProgress"></div>
+        </div>
+
+        <div class="performance-section">
+            <h2>📊 Performance Metrics</h2>
+            <div id="metrics">
+                <div>Memory: <span id="memoryUsage">-</span></div>
+                <div>Inference Time: <span id="inferenceTime">-</span></div>
+                <div>Model: <span id="modelStatus">Not Loaded</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest"></script>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
